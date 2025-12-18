@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Supreme Hair | 360° Producto</title>
+<style>
+   :root{
+     --bg:#0b0c18; --card:#151735; --text:#f6f7ff; --muted:#b9badd;
+     --pink:#ff4da6; --aqua:#28d7d7; --gold:#ffb21a; --ok:#2ee59d;
+     --r:18px;
+   }
+   *{box-sizing:border-box}
+   body{
+     margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+     color:var(--text);
+     background:
+       radial-gradient(900px 520px at 15% 0%, rgba(255,77,166,.15), transparent 55%),
+       radial-gradient(900px 520px at 85% 20%, rgba(40,215,215,.14), transparent 55%),
+       radial-gradient(900px 520px at 55% 100%, rgba(255,178,26,.12), transparent 55%),
+       var(--bg);
+     min-height:100vh;
+   }
+   .wrap{max-width:1100px; margin:0 auto; padding:18px;}
+   .top{
+     display:flex; align-items:center; justify-content:space-between; gap:12px;
+     padding:14px 16px; border-radius:var(--r);
+     background:rgba(21,23,53,.9); border:1px solid rgba(255,255,255,.08);
+     position:sticky; top:10px; backdrop-filter:blur(8px);
+   }
+   .title{display:flex; flex-direction:column; gap:2px}
+   .title h1{margin:0; font-size:14px; letter-spacing:.7px; text-transform:uppercase}
+   .title p{margin:0; color:var(--muted); font-size:12px}
+   .pill{
+     padding:8px 12px; border-radius:999px;
+     border:1px solid rgba(255,255,255,.12);
+     background:rgba(255,255,255,.06);
+     color:var(--muted); font-size:12px; display:flex; gap:8px; align-items:center;
+     white-space:nowrap;
+   }
+   .dot{width:8px;height:8px;border-radius:50%}
+   .dot.p{background:var(--pink)} .dot.a{background:var(--aqua)} .dot.g{background:var(--gold)}
+   .grid{margin-top:16px; display:grid; grid-template-columns:1.1fr .9fr; gap:16px;}
+   @media (max-width:900px){ .grid{grid-template-columns:1fr} }
+   .card{
+     padding:16px; border-radius:var(--r);
+     background:rgba(21,23,53,.9); border:1px solid rgba(255,255,255,.08);
+   }
+   .viewer{
+     border-radius:22px;
+     background:rgba(255,255,255,.06);
+     border:1px solid rgba(255,255,255,.10);
+     padding:14px;
+     display:grid; gap:12px;
+   }
+   canvas{
+     width:100%; max-width:640px;
+     aspect-ratio: 16/9;
+     border-radius:18px;
+     background:white;
+     display:block;
+     margin:0 auto;
+     border:1px solid rgba(0,0,0,.08);
+     touch-action:none;
+   }
+   .controls{
+     display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
+   }
+   .btn{
+     border:none; cursor:pointer;
+     padding:10px 12px; border-radius:14px;
+     color:var(--text);
+     background:rgba(255,255,255,.08);
+     border:1px solid rgba(255,255,255,.12);
+     font-weight:700;
+   }
+   .btn.primary{background:linear-gradient(135deg, rgba(40,215,215,.9), rgba(255,77,166,.55))}
+   .btn.small{font-size:12px; padding:9px 10px; border-radius:12px}
+   .seg{
+     display:flex; gap:8px; flex-wrap:wrap;
+   }
+   .seg button{
+     font-size:12px;
+     padding:9px 10px; border-radius:999px;
+     border:1px solid rgba(255,255,255,.12);
+     background:rgba(255,255,255,.06);
+     color:var(--muted);
+     cursor:pointer;
+     font-weight:800;
+   }
+   .seg button.active{outline:2px solid rgba(46,229,157,.55); color:var(--text)}
+   .sub{color:var(--muted); font-size:12px; line-height:1.4}
+   .benefits{
+     margin-top:12px;
+     display:none;
+     gap:10px;
+   }
+   .benefits.show{display:grid}
+   .bcard{
+     padding:12px; border-radius:16px;
+     background:rgba(255,255,255,.06);
+     border:1px solid rgba(255,255,255,.10);
+   }
+   .bcard h3{margin:0 0 6px; font-size:13px}
+   .bcard p{margin:0; color:var(--muted); font-size:12px; line-height:1.35}
+   /* PDV attract */
+   .pdvAttract{
+     display:none;
+     margin-top:12px;
+     padding:14px; border-radius:18px;
+     background:rgba(0,0,0,.18);
+     border:1px solid rgba(255,255,255,.12);
+     text-align:center;
+   }
+   .pdvAttract.show{display:block}
+   .big{font-size:22px; font-weight:950; margin:0 0 6px}
+   .kiosk{color:var(--muted); font-size:12px; margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="title">
+<h1>Supreme Hair — 360° Producto</h1>
+<p>Interacción con drag / swipe. Nuevo diseño + beneficios adicionales.</p>
+</div>
+<div class="pill" id="modePill"><span class="dot a"></span><span id="modeText">Digital</span></div>
+<div class="pill"><span class="dot g"></span> $10 MXN</div>
+</div>
+<div class="grid">
+<!-- Viewer -->
+<section class="card">
+<div class="viewer">
+<div class="controls">
+<div class="seg" aria-label="Variantes">
+<button id="v0" class="active">Suavidad</button>
+<button id="v1">Anti-Frizz</button>
+<button id="v2">Brillo</button>
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end">
+<button class="btn small" id="btnAuto">Auto-rotar</button>
+<button class="btn small" id="btnReset">Reset</button>
+<button class="btn small primary" id="btnBenefits">Beneficios adicionales</button>
+</div>
+</div>
+<canvas id="cv" width="960" height="540" aria-label="Visor 360"></canvas>
+<div class="sub" id="hint">
+           Arrastra (o desliza) para rotar. Tip: En PDV deja Auto-rotar activado como “atracción”.
+</div>
+<div class="pdvAttract" id="pdvAttract">
+<p class="big">¿Ya notaste el cambio?</p>
+<p class="kiosk">Toca y arrastra para ver el producto en 360°</p>
+</div>
+<div class="benefits" id="benefits">
+<div class="bcard">
+<h3>✅ Beneficio claro en 2 segundos</h3>
+<p>El mensaje frontal y el código de color reducen fricción y aceleran la decisión en anaquel.</p>
+</div>
+<div class="bcard">
+<h3>✅ Más valor percibido (sin subir precio)</h3>
+<p>El diseño comunica modernidad, rendimiento y “news value” manteniendo $10 MXN.</p>
+</div>
+<div class="bcard">
+<h3>✅ Mejor recomendación del tendero</h3>
+<p>“Rosa/Aqua/Dorado” facilita recomendación por necesidad (suavidad/frizz/brillo).</p>
+</div>
+<div class="bcard">
+<h3>✅ Portafolio ordenado por necesidad</h3>
+<p>Menos confusión, más conversión: cada variante resuelve un problema específico.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right panel -->
+<aside class="card">
+<h2 style="margin:0 0 10px; font-size:18px">Guía rápida (Digital + PDV)</h2>
+<p class="sub">
+         Este 360 está hecho con el<strong>fin</strong> de que conozcas nuestra nueva imagen.
+         Nota: Ideal para campañas: QR en materiales POP en PDV + landing digital + contenidos en redes (influencers).
+</p>
+<div style="margin-top:12px" class="sub">
+<strong>Cómo usar en PDV</strong>
+<ol style="margin:10px 0 0; padding-left:18px; color:var(--muted); line-height:1.45">
+<li>Da clic<code>Suavidad, Anti-Frizz o Brillo</code>para mostrar el 360 del producto</li>
+<li>Activa Auto-rotar para que puedas ver a detalle el producto</li>
+<li>Te invitamos a que conozcas los Beneficios adicionales</li>
+</ol>
+</div>
+<div style="margin-top:12px" class="sub">
+<strong>Nota</strong>: nuestros productos son naturales por lo que han sido aprobados por TESTÉ dermatologiquement y Charte Securité Ingredients.
+</div>
+</aside>
+</div>
+</div>
+<script>
+(() => {
+ // === CONFIG ===
+ const SPRITE_SRC = "supreme_360_sprite.jpg"; // <-- cambia si tu archivo se llama distinto
+ const FRAMES = 8; // 8 ángulos por fila
+ const ROWS = 3;   // 3 variantes (Suavidad, Anti-Frizz, Brillo)
+ const PDV = new URLSearchParams(location.search).get("mode") === "pdv";
+ // Rows mapping:
+ // row 0 = Suavidad, row 1 = Anti-Frizz, row 2 = Brillo
+ const VAR_NAMES = ["Suavidad", "Anti-Frizz", "Brillo"];
+ // === STATE ===
+ let variant = 0;
+ let frame = 0;
+ let dragging = false;
+ let lastX = 0;
+ let auto = false;
+ let autoTimer = null;
+ const cv = document.getElementById("cv");
+ const ctx = cv.getContext("2d");
+ const img = new Image();
+ img.src = SPRITE_SRC;
+ const btns = [
+   document.getElementById("v0"),
+   document.getElementById("v1"),
+   document.getElementById("v2"),
+ ];
+ const btnAuto = document.getElementById("btnAuto");
+ const btnReset = document.getElementById("btnReset");
+ const btnBenefits = document.getElementById("btnBenefits");
+ const benefits = document.getElementById("benefits");
+ const modeText = document.getElementById("modeText");
+ const modePill = document.getElementById("modePill");
+ const pdvAttract = document.getElementById("pdvAttract");
+ function setMode(){
+   if(PDV){
+     modeText.textContent = "PDV";
+     modePill.innerHTML = `<span class="dot g"></span><span id="modeText">PDV</span>`;
+     pdvAttract.classList.add("show");
+   } else {
+     modeText.textContent = "Digital";
+   }
+ }
+ function setVariant(v){
+   variant = v;
+   btns.forEach((b,i)=> b.classList.toggle("active", i===v));
+   draw();
+ }
+ function draw(){
+   if(!img.complete) return;
+   const fw = img.width / FRAMES;
+   const fh = img.height / ROWS;
+   const sx = frame * fw;
+   const sy = variant * fh;
+   // clear
+   ctx.clearRect(0,0,cv.width,cv.height);
+   // draw centered, keep aspect
+   const scale = Math.min(cv.width / fw, cv.height / fh) * 0.92;
+   const dw = fw * scale;
+   const dh = fh * scale;
+   const dx = (cv.width - dw)/2;
+   const dy = (cv.height - dh)/2;
+   ctx.drawImage(img, sx, sy, fw, fh, dx, dy, dw, dh);
+   // small label
+   ctx.fillStyle = "rgba(0,0,0,.55)";
+   ctx.font = "700 18px system-ui";
+   ctx.fillText(`${VAR_NAMES[variant]} · 360°`, 18, 34);
+ }
+ function stepFrame(dir){
+   frame = (frame + dir + FRAMES) % FRAMES;
+   draw();
+ }
+ function setAuto(on){
+   auto = on;
+   btnAuto.textContent = auto ? "Pausar" : "Auto-rotar";
+   if(auto){
+     autoTimer = setInterval(()=> stepFrame(1), 220);
+   } else {
+     clearInterval(autoTimer);
+     autoTimer = null;
+   }
+ }
+ // Drag controls (mouse + touch)
+ function onDown(x){
+   dragging = true;
+   lastX = x;
+ }
+ function onMove(x){
+   if(!dragging) return;
+   const dx = x - lastX;
+   lastX = x;
+   // Sensibilidad: cada ~18px cambia frame
+   if(Math.abs(dx) > 18){
+     stepFrame(dx > 0 ? -1 : 1);
+   }
+ }
+ function onUp(){
+   dragging = false;
+ }
+ cv.addEventListener("mousedown", e => { setAuto(false); onDown(e.clientX); });
+ window.addEventListener("mousemove", e => onMove(e.clientX));
+ window.addEventListener("mouseup", onUp);
+ cv.addEventListener("touchstart", e => {
+   setAuto(false);
+   const t = e.touches[0];
+   onDown(t.clientX);
+ }, {passive:true});
+ cv.addEventListener("touchmove", e => {
+   const t = e.touches[0];
+   onMove(t.clientX);
+ }, {passive:true});
+ cv.addEventListener("touchend", onUp, {passive:true});
+ // Buttons
+ btns[0].onclick = () => setVariant(0);
+ btns[1].onclick = () => setVariant(1);
+ btns[2].onclick = () => setVariant(2);
+ btnAuto.onclick = () => setAuto(!auto);
+ btnReset.onclick = () => { frame = 0; draw(); };
+ btnBenefits.onclick = () => {
+   benefits.classList.toggle("show");
+   // en PDV, conviene dejarlo visible para educar en segundos
+ };
+ // Load
+ img.onload = () => {
+   setMode();
+   draw();
+   if(PDV){
+     // modo atracción: auto-rotación por default
+     setAuto(true);
+     benefits.classList.add("show");
+   }
+ };
+})();
+</script>
+</body>
+</html>
